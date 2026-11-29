@@ -133,7 +133,7 @@ html { scroll-padding-top: 1.5rem; }
 .destacado p { margin: 0 0 .9rem; }
 .lamina {
   margin: 0; padding: .65rem; background: var(--hoja); border: 1px solid var(--linea); border-radius: var(--radio);
-  box-shadow: 0 18px 30px -26px rgb(23 58 85 / .55);
+  box-shadow: 0 18px 30px -26px rgb(var(--sombra) / .55);
 }
 .lamina img { display: block; width: 100%; mix-blend-mode: multiply; }
 .formula {
@@ -156,7 +156,7 @@ html { scroll-padding-top: 1.5rem; }
   padding: 1.4rem 1.5rem 1.5rem; background: var(--hoja); border: 1px solid var(--linea); border-radius: var(--radio);
   transition: border-color .2s ease, box-shadow .2s ease;
 }
-.app:hover { border-color: var(--acento); box-shadow: 0 22px 36px -30px rgb(23 58 85 / .7); }
+.app:hover { border-color: var(--acento); box-shadow: 0 22px 36px -30px rgb(var(--sombra) / .7); }
 .app:has(a:focus-visible) { outline: 2px solid var(--acento); outline-offset: 3px; }
 .app a:focus-visible { outline: none; }
 .app-icono { grid-row: span 2; width: 2.6rem; height: 2.6rem; padding: .45rem; border: 1px solid var(--linea); border-radius: 50%;
@@ -212,7 +212,7 @@ html { scroll-padding-top: 1.5rem; }
 .obra-imagen { margin: 0; }
 .obra-imagen > a { display: block; }
 .obra-imagen img { display: block; width: 100%; border: 1px solid var(--linea); border-radius: 2px; background: #fff;
-  box-shadow: 0 24px 40px -34px rgb(23 58 85 / .8); }
+  box-shadow: 0 24px 40px -34px rgb(var(--sombra) / .8); }
 .obra-imagen figcaption { margin-top: .6rem; font-size: .9rem; color: var(--suave); }
 .obra-logo { display: block; width: 100%; max-width: 30rem; margin: 1.4rem 0 .4rem; }
 .obra video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--tinta); border-radius: var(--radio); }
@@ -245,7 +245,7 @@ html { scroll-padding-top: 1.5rem; }
 .libro-tapa {
   display: block; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px 3px 3px 2px;
   background: var(--hoja); border: 1px solid var(--linea);
-  box-shadow: inset 3px 0 0 rgb(23 58 85 / .08), 0 14px 22px -18px rgb(23 58 85 / .75);
+  box-shadow: inset 3px 0 0 rgb(var(--sombra) / .08), 0 14px 22px -18px rgb(var(--sombra) / .75);
 }
 .libro-tapa img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sin-portada {
@@ -259,7 +259,7 @@ html { scroll-padding-top: 1.5rem; }
 .libro-autor { margin-top: -.25rem; font-size: .82rem; line-height: 1.25; color: var(--suave); font-style: italic; }
 @media (prefers-reduced-motion: no-preference) {
   .libro-tapa { transition: transform .25s ease, box-shadow .25s ease; }
-  .libro a:hover .libro-tapa { transform: translateY(-3px); box-shadow: inset 3px 0 0 rgb(23 58 85 / .08), 0 20px 26px -18px rgb(23 58 85 / .8); }
+  .libro a:hover .libro-tapa { transform: translateY(-3px); box-shadow: inset 3px 0 0 rgb(var(--sombra) / .08), 0 20px 26px -18px rgb(var(--sombra) / .8); }
 }
 
 /* Párrafos de lectura cómoda */
