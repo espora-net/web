@@ -65,7 +65,10 @@ The scene uses the public square's coordinates and the calendar in Europe/Madrid
 not the visitor's time zone. It has English/Spanish pause and explanation controls,
 respects reduced motion and stops outside the viewport or in a hidden tab.
 Its static engraving remains available without JavaScript or if loading fails.
-All resources are served locally; no API or new storage service is required.
+The static fallback is a transparent architectural engraving over the page's paper
+colour, with no fixed Sun, Moon or storks; this also keeps it aligned with the
+dark palette. Once ready, the animated scene cross-fades over it. All resources are
+served locally; no API or new storage service is required.
 
 The **Alcalá time** timeline previews any minute of the current day, including
 while paused. **Now** restores the real clock; reloading also clears the preview.
@@ -126,6 +129,10 @@ the browser results. Never extract the architectural mask from that poster:
 it must come from the clean master, without rendered birds or foliage.
 When only part of the master changes (as with the Cervantes monument on
 30/11/2026), graft just that masked area from the new capture into the existing
-poster, so the captured storks and foliage stay identical, then run
-`arte/preparar-plaza.py` again and copy all ten files from its `--destino` into
+social poster, so the captured storks and foliage stay identical, then run
+`arte/preparar-plaza.py` again. It generates transparent AVIF/WebP/PNG reserves
+named `plaza-cervantes-reserva-*` at 640/1024/1536, the social
+`plaza-cervantes-cartel.jpg`, and the architectural layer. The distinct reserve
+names avoid serving a cached copy of the previous static fallback; the old JPEG
+and AVIF/WebP paths remain unchanged. Copy the generated outputs from `--destino` into
 `estilo/pie/`.

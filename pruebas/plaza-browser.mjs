@@ -239,15 +239,32 @@ try {
   }
   assert.equal(huellas[0], huellas[1], "El cielo de Alcala no debe cambiar con la zona horaria del visitante");
 
-  const fallo = await abrir({ fecha: "2026-06-30T12:00:00Z", bloquear: true });
+  const fallo = await abrir({ fecha: "2026-06-30T23:00:00Z", bloquear: true });
   try {
     await fallo.page.waitForSelector(".plaza-barra[data-error]");
     assert.equal(await fallo.page.locator(".plaza[data-lista]").count(), 0);
     assert.equal(await fallo.page.locator(".pie-grabado").evaluate((e) => getComputedStyle(e).opacity), "1");
     assert.ok(await fallo.page.locator(".pie-grabado img").evaluate((e) => e.complete && e.naturalWidth > 0));
+    const reserva = await fallo.page.locator(".pie-grabado img").evaluate((imagen) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = imagen.naturalWidth; canvas.height = imagen.naturalHeight;
+      const contexto = canvas.getContext("2d", { willReadFrequently: true });
+      contexto.drawImage(imagen, 0, 0);
+      return {
+        tema: document.documentElement.dataset.tema,
+        papel: getComputedStyle(document.documentElement).getPropertyValue("--papel").trim(),
+        fondo: getComputedStyle(document.querySelector(".pie-grabado")).backgroundColor,
+        alphaCielo: contexto.getImageData(Math.floor(canvas.width / 2), 0, 1, 1).data[3],
+        fundido: getComputedStyle(document.querySelector(".plaza canvas")).transitionDuration,
+      };
+    });
+    assert.equal(reserva.tema, "noche");
+    assert.equal(reserva.fondo, "rgb(16, 37, 27)");
+    assert.equal(reserva.alphaCielo, 0, "El cielo de reserva debe dejar ver el papel actual");
+    assert.ok(reserva.fundido.includes("0.6s"));
     assert.ok(fallo.errores.some((e) => e.includes("[espora/plaza]")));
     assert.deepEqual(fallo.csp, []);
-    datos.push({ falloCatalogo: "error visible y grabado conservado" });
+    datos.push({ falloCatalogo: "error visible y reserva transparente conservada en modo noche" });
   } finally { await fallo.contexto.close(); }
 
   const estatico = await abrir({ fecha: "2026-06-30T12:00:00Z", javascript: false });

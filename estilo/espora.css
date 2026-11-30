@@ -97,7 +97,7 @@ button[disabled] { opacity: .5; cursor: not-allowed; }
 }
 .pie-texto p { margin: 0; }
 .pie-texto a { color: inherit; }
-.pie-grabado { display: block; margin-top: -2.5rem; pointer-events: none; }
+.pie-grabado { display: block; margin-top: -2.5rem; pointer-events: none; background-color: var(--papel); }
 .pie-grabado img {
   display: block; width: 100%; height: auto; aspect-ratio: 1536 / 922;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
@@ -108,12 +108,14 @@ button[disabled] { opacity: .5; cursor: not-allowed; }
 .pie-credito a { color: inherit; }
 
 .plaza { position: relative; isolation: isolate; aspect-ratio: 1536 / 922; pointer-events: none; }
-.plaza .pie-grabado { margin: 0; }
-.plaza canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden;
+.plaza .pie-grabado { margin: 0; transition: opacity .6s ease; }
+.plaza canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; opacity: 0;
+  transition: opacity .6s ease, visibility 0s .6s;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 14%); }
-.plaza[data-lista] canvas { visibility: visible; }
+.plaza[data-lista] canvas { visibility: visible; opacity: 1; transition: opacity .6s ease; }
 .plaza[data-lista] .pie-grabado { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .plaza .pie-grabado, .plaza canvas, .plaza[data-lista] canvas { transition: none; } }
 .plaza-barra {
   width: min(100% - 2.5rem, var(--ancho)); margin: .8rem auto 0; position: relative; z-index: 2;
   display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1.2rem;

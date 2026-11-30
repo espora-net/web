@@ -173,13 +173,26 @@ Objetivo de 30 fps; simulación con paso de 1/60 s, DPR máximo 2 y lienzo limit
 2400 píxeles de ancho. La arquitectura, el jardín y las copas se almacenan en
 capas, no se vuelven a generar todas las hojas en cada fotograma. No hay CDN,
 dependencias de la API de Regalo ni estilos/scripts en línea. Si falla un recurso,
-se muestra el error y queda el grabado estático; sin JavaScript queda el cartel.
+se muestra el error y queda el grabado estático; sin JavaScript queda el grabado neutro.
+
+El grabado `plaza-cervantes-reserva-{640,1024,1536}` es una **reserva neutra**:
+la misma arquitectura del lienzo como AVIF/WebP transparentes, sobre el color del papel
+(`--papel`) mediante el fondo de `.pie-grabado`. No contiene sol, luna, aves ni
+nidos; también se adapta al tema oscuro porque el cielo transparente muestra el
+papel actual. Las variantes PNG son el respaldo transparente para navegadores sin
+AVIF/WebP. Los nombres nuevos evitan que la caché sirva el respaldo anterior; todas
+las rutas de imagen antiguas se conservan sin cambios. Así, al recargar con el pie a la vista
+no aparece un sol o una estación que no corresponden mientras se descargan la capa,
+el mapa lunar y el catálogo de estrellas. La escena entra con un fundido de 0,6 s
+(sin fundido con `prefers-reduced-motion`). El cartel con sol y cigüeñas fijos solo
+se publica como `plaza-cervantes-cartel.jpg` para `og:image`.
 
 En el repositorio de Regalo, `arte/plaza-verde-maestro.png` es la base sin aves ni
-hojas y `arte/plaza-poster.png` el fotograma estático. Con Pillow de
-`arte/requirements.txt`, `python arte/preparar-plaza.py` genera AVIF, WebP y JPEG
-en 640/1024/1536 y el primer plano transparente. **El cartel no se usa para extraer
-la máscara**, para no dejar aves o follaje inmóviles dentro de ella.
+hojas y `arte/plaza-poster.png` el cartel para redes. Con Pillow de
+`arte/requirements.txt`, `python arte/preparar-plaza.py` genera reservas AVIF, WebP
+y PNG transparente de 640/1024/1536, el cartel social y el primer plano transparente.
+**El cartel no se usa para extraer la máscara ni para la reserva**, para no dejar
+aves, astros o follaje inmóviles.
 
 En la raíz de este repositorio, `npm test` comprueba proyección, fase, estaciones, cambios
 de hora y media hora de vuelos esporádicos con sus transiciones y gestos en el nido.
