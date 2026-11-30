@@ -32,7 +32,7 @@ Home page order: philosophy (growth mindset) → manifest (values) → what we d
 
 Every page carries a Content Security Policy that only allows its own origin; the book pages also allow cover images from `images.gr-assets.com`. Do not add inline scripts or styles, external fonts or trackers.
 
-Footer engraving: Plaza de Cervantes (Alcalá de Henares), based on a photo by [Raimundo Pastor](https://commons.wikimedia.org/wiki/File:Alcal%C3%A1_de_Henares_(RPS_08-11-2014)_Plaza_de_Cervantes.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Fonts: Newsreader and Instrument Serif (SIL Open Font License, see `estilo/fuentes/`).
+Footer engraving: Plaza de Cervantes (Alcalá de Henares), based on a photo by [Raimundo Pastor](https://commons.wikimedia.org/wiki/File:Alcal%C3%A1_de_Henares_(RPS_08-11-2014)_Plaza_de_Cervantes.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); the monument follows Carlo Nicoli's statue (1879) and José Noja's pedestal relief (1994). Fonts: Newsreader and Instrument Serif (SIL Open Font License, see `estilo/fuentes/`).
 
 ## A living green-ink landscape
 
@@ -124,3 +124,8 @@ masters and mask generator remain archived in Regalo's `arte/`; the current
 renderer and tests live here. `POSTER=1` saves a new summer poster alongside
 the browser results. Never extract the architectural mask from that poster:
 it must come from the clean master, without rendered birds or foliage.
+When only part of the master changes (as with the Cervantes monument on
+30/11/2026), graft just that masked area from the new capture into the existing
+poster, so the captured storks and foliage stay identical, then run
+`arte/preparar-plaza.py` again and copy all ten files from its `--destino` into
+`estilo/pie/`.

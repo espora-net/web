@@ -5,7 +5,7 @@ originalmente desde Regalo; desde el 30/11/2026 la aplicación tiene identidad
 oliva propia y ya no carga el paisaje ni simula el día o la noche.
 No consulta la casa, no pide geolocalización y no envía datos del visitante.
 
-## Grabado y nidos
+## Grabado
 
 La referencia es la [vista panorámica sur de Raimundo Pastor, 8/11/2014](https://commons.wikimedia.org/wiki/File:Alcal%C3%A1_de_Henares_(RPS_08-11-2014)_Plaza_de_Cervantes.png),
 con la versión aclarada por MarioLP24 en 2019. Licencia
@@ -16,6 +16,29 @@ retirada de aves y follaje del maestro y adición de capas procedurales animadas
 El maestro, los carteles estáticos y la ilustración resultante se comparten bajo
 **CC BY-SA 4.0**, con atribución a la fotografía de Raimundo Pastor. El código
 propio del paisaje conserva la [licencia MIT](LICENSE.txt) de Regalo.
+
+## Monumento a Cervantes
+
+El 30/11/2026 se corrigió solo el monumento central; el resto del maestro es
+idéntico píxel a píxel (7393 píxeles cambiados, todos en la caja 713–769 × 510–717
+del maestro de 1619×972). La figura antigua aparecía de espaldas y con levita.
+Ahora sigue la estatua de bronce de Carlo Nicoli (1879): Cervantes de pie y de
+frente, con gorguera, jubón, gregüescos y calzas, pluma en la mano derecha,
+papeles en la izquierda, espada envainada a la izquierda y capa a la espalda,
+sobre una base de bronce de molduras curvas. El panel frontal del pedestal lleva
+la silueta de hierro de José Noja (1994): el aspa del molino con don Quijote
+enganchado, Rocinante a la derecha y la franja de suelo con figuras.
+
+Referencias: foto ampliada del monumento aportada por el propietario de la web,
+[Alcalá Turismo y Más](https://alcalaturismoymas.com/la-estatua-de-miguel-de-cervantes-de-alcala-de-henares/)
+y [Cuadernos Manchegos](https://www.cuadernosmanchegos.com/detalle-noticia.php?id_noticia=35278).
+La figura y el fondo despejado de la glorieta se generaron con IA a partir de un
+recorte del maestro y de esa foto. La silueta del relieve se trazó sobre la foto.
+Todo se compuso con una máscara limitada al monumento y la paleta medida en el
+propio grabado. Después se regeneró la capa transparente. En el cartel solo se
+injertó la zona del monumento, para no cambiar las aves ni el follaje capturados.
+
+## Nidos
 
 Los tres nidos se contrastaron con la fotografía, no con las agujas inventadas
 del grabado anterior:
