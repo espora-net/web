@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="../estilo/web.css">
 <script type="module" src="../estilo/plaza.js"></script>
 <meta name="theme-color" content="#fafbf5">
+<meta name="color-scheme" content="light dark">
+<script src="../estilo/tema.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="espora.net">
 <meta property="og:title" content="espora.net — probando ideas para cambiar el mundo">
@@ -150,7 +152,13 @@
     </header>
     <div class="destacados">
       <article class="destacado" aria-labelledby="lectura-titulo">
-        <figure class="lamina"><img src="../images/books.jpg" width="960" height="640" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="lamina">
+          <picture>
+            <source type="image/avif" srcset="../images/lectura-640.avif 640w, ../images/lectura-1024.avif 1024w, ../images/lectura-1536.avif 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)">
+            <source type="image/webp" srcset="../images/lectura-640.webp 640w, ../images/lectura-1024.webp 1024w, ../images/lectura-1536.webp 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)">
+            <img src="../images/lectura-1024.jpg" srcset="../images/lectura-640.jpg 640w, ../images/lectura-1024.jpg 1024w, ../images/lectura-1536.jpg 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)" width="1536" height="1024" alt="Grabado verde de un libro abierto del que nace un jardín de ideas, junto a una pluma y una página suelta." loading="lazy" decoding="async">
+          </picture>
+        </figure>
         <div>
           <h3 id="lectura-titulo">Nos encanta leer libros y escribir reflexiones</h3>
           <p>Aquí encontrarás una lista de algunos de nuestros eternos borradores y de libros leídos, con notas sobre ellos. Descubrirás cosas que reflejan nuestros valores, habilidades e intereses.</p>
@@ -158,7 +166,13 @@
         </div>
       </article>
       <article class="destacado" aria-labelledby="steam-titulo">
-        <figure class="lamina"><img src="../images/steam.png" width="1384" height="721" alt="Ciencia, tecnología, ingeniería, arte y matemáticas como círculos que se solapan." loading="lazy" decoding="async"></figure>
+        <figure class="lamina">
+          <picture>
+            <source type="image/avif" srcset="../images/steam-640.avif 640w, ../images/steam-1024.avif 1024w, ../images/steam-1536.avif 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)">
+            <source type="image/webp" srcset="../images/steam-640.webp 640w, ../images/steam-1024.webp 1024w, ../images/steam-1536.webp 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)">
+            <img src="../images/steam-1024.jpg" srcset="../images/steam-640.jpg 640w, ../images/steam-1024.jpg 1024w, ../images/steam-1536.jpg 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)" width="1536" height="1024" alt="Taller-jardín en grabado verde que une STEAM: una lente, circuitos, engranajes, un puente, un pincel y una esfera geométrica hacen crecer una planta." loading="lazy" decoding="async">
+          </picture>
+        </figure>
         <div>
           <h3 id="steam-titulo">Creemos en <a href="https://es.wikipedia.org/wiki/STEAM">STEAM</a></h3>
           <p>Encontrarás juegos escritos para <a href="https://makecode.com" hreflang="en">makecode</a>, lo aprendido creando nuestros propios juegos y lo aprendido en grandes iniciativas como la <a href="https://github.com/blog/1303-github-game-off" hreflang="en">GitHub Gameoff</a>.</p>

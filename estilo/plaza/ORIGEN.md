@@ -1,7 +1,8 @@
 # Plaza de Cervantes: paisaje de tinta verde
 
-Kit compartido por **www.espora.net** y **regalo.espora.net**. Su origen está en
-[`espora-net/regalo/web/estilo`](https://github.com/espora-net/regalo/tree/main/web/estilo).
+Paisaje de **www.espora.net**, mantenido en este repositorio. Se incorporó
+originalmente desde Regalo; desde el 30/11/2026 la aplicación tiene identidad
+oliva propia y ya no carga el paisaje ni simula el día o la noche.
 No consulta la casa, no pide geolocalización y no envía datos del visitante.
 
 ## Grabado y nidos
@@ -14,7 +15,7 @@ Cambios: interpretación como grabado, edición asistida por IA en tinta verde,
 retirada de aves y follaje del maestro y adición de capas procedurales animadas.
 El maestro, los carteles estáticos y la ilustración resultante se comparten bajo
 **CC BY-SA 4.0**, con atribución a la fotografía de Raimundo Pastor. El código
-propio tiene la licencia MIT del repositorio.
+propio del paisaje conserva la [licencia MIT](LICENSE.txt) de Regalo.
 
 Los tres nidos se contrastaron con la fotografía, no con las agujas inventadas
 del grabado anterior:
@@ -57,11 +58,20 @@ y = 620 - altura × 580 / 90
 ```
 
 Es una **proyección angular ilustrada**, no la calibración óptica de la fotografía.
-El Sol (26 unidades de diámetro) y la Luna (30) se amplían para ser legibles.
+El Sol (55,2 unidades de diámetro) y la Luna (48) se amplían para ser legibles:
+son las proporciones de Inicio, 92/2560 y 80/2560 del ancho, respectivamente.
 Las efemérides se actualizan cada 30 segundos y las posiciones se interpolan
 entre muestras. Los objetos bajo el horizonte o fuera de campo no aparecen;
 la máscara oculta los que quedan detrás de los edificios. La fase de la Luna
 no se sustituye por una foto de luna llena.
+
+`astros.js` reproduce las capas de Inicio: fase de tinta marfil, luz cenicienta,
+halo y velo suave. La textura LRO se superpone al 8% de día y al 30% de noche,
+no como una fotografía opaca. Se conservan polo, libración y orientación
+topocéntrica de la fase. La opacidad aumenta de 0,28 a 1 con la oscuridad y se
+atenúa cerca del horizonte; una fracción iluminada ≤0,005 no se dibuja. La
+aparición del borde usa la altura refractada y un semidiámetro físico de 0,27°.
+El Sol conserva también el disco y halo de Inicio, más cálidos cerca del ocaso.
 
 | Recurso incluido | Procedencia y licencia |
 | --- | --- |
@@ -70,7 +80,13 @@ no se sustituye por una foto de luna llena.
 | Albedo lunar 1024 × 512 | LRO/LROC y LOLA, NASA/GSFC/ASU; [NASA SVS CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/), visualización de Ernie Wright; dominio público salvo excepción. Fuente, condiciones y huellas en `vendor/luna-lro/ORIGEN.txt` |
 
 La contaminación lumínica y el brillo lunar limitan el número de estrellas
-dibujadas. La luz de las farolas es artística; no se consulta meteorología,
+dibujadas. Las trece farolas se midieron sobre el maestro normalizado: la luz
+se recorta dentro de sus vidrios, no sobre postes, árboles o arcos. Se recupera
+el dibujo original con un matiz cálido para conservar los hierros. La esfera
+del reloj del Ayuntamiento, centrada en (1443; 415,3), recibe una luz más tenue,
+recortada como elipse de radios 10,3 y 11,4; no se borran cifras ni agujas.
+El reloj sigue siendo parte del grabado, no un reloj funcional.
+La luz es artística; no se consulta meteorología,
 alumbrado real ni sensores. No se simulan eclipses ni sombras del relieve lunar.
 
 ## Cigüeñas y estaciones
@@ -104,8 +120,7 @@ La estación del rótulo sí cambia en el equinoccio o solsticio astronómico.
 ## Accesibilidad, rendimiento y reproducción
 
 El módulo ligero `plaza.js` carga la escena solo al acercarse al pie. Tiene
-**Pausar/Animar paisaje**, explicación ES/EN y seguimiento del idioma de Regalo
-sin reconstruir formularios. `prefers-reduced-motion` muestra un fotograma sin
+**Pausar/Animar paisaje** y explicación ES/EN. `prefers-reduced-motion` muestra un fotograma sin
 movimiento; el visitante puede activarlo expresamente. Se suspende al ocultar
 la pestaña o salir de pantalla. Volver a mostrarla sincroniza el cielo con el
 instante actual, sin saltos de posición de las aves.
@@ -117,11 +132,19 @@ una hora; Inicio/Fin: los extremos del día. En el salto de primavera, una hora
 inexistente avanza el hueco (02:30 → 03:30); en otoño se toma la primera ocurrencia
 de una hora repetida. La lectura muestra la hora realmente representada.
 
-El cambio es exclusivo de la escena: no sustituye `Date`, no cambia formularios
-ni afecta a la API o a los sorteos. No se guarda al recargar. Se conserva al cambiar
-el idioma de Regalo y funciona en pausa o con movimiento reducido, repintando
+El cambio afecta al paisaje y a la paleta de esta página: no sustituye `Date`,
+ni afecta a ninguna aplicación o API. No se guarda al recargar y funciona
+en pausa o con movimiento reducido, repintando
 solo el instante elegido. Un salto manual sitúa las aves de nuevo en los nidos
 para mostrar su reposo correcto; el anochecer natural mantiene el regreso continuo.
+
+`tema.js` aplica el modo oscuro al bajar el Sol de −6°, sin estilos en línea
+ni almacenamiento. Es un script local, anterior al cuerpo, con el cálculo solar
+ligero de Inicio adaptado exclusivamente a la plaza. Funciona sin cargar el
+motor del paisaje y sigue el reloj real aunque el pie esté fuera de pantalla.
+Cuando hay escena, el evento `plaza:reloj` aporta la altura exacta y la selección
+horaria; «Ahora» o un error de la escena liberan esa selección. La impresión
+conserva la paleta clara. Sin JavaScript se mantiene el diseño claro estático.
 
 Objetivo de 30 fps; simulación con paso de 1/60 s, DPR máximo 2 y lienzo limitado a
 2400 píxeles de ancho. La arquitectura, el jardín y las copas se almacenan en
@@ -135,9 +158,12 @@ hojas y `arte/plaza-poster.png` el fotograma estático. Con Pillow de
 en 640/1024/1536 y el primer plano transparente. **El cartel no se usa para extraer
 la máscara**, para no dejar aves o follaje inmóviles dentro de ella.
 
-`node --test pruebas/plaza.test.mjs` comprueba proyección, fase, estaciones, cambios
+En la raíz de este repositorio, `npm test` comprueba proyección, fase, estaciones, cambios
 de hora y media hora de vuelos esporádicos con sus transiciones y gestos en el nido.
-`pruebas/plaza-browser.mjs` usa el Playwright ya declarado
-en `api/`, captura las estaciones, comprueba movimiento/pausa/hora simulada/fallback y compara
+Incluye también el arranque nocturno, la selección de hora y la reactivación de pestañas.
+`pruebas/plaza-browser.mjs` usa el Playwright declarado aquí,
+captura las estaciones, comprueba movimiento/pausa/hora simulada/fallback y compara
 el mismo instante desde husos distintos. `POSTER=1` guarda un nuevo cartel de verano
-en su directorio de resultados. Las órdenes completas están en el README de Regalo.
+en su directorio de resultados. Verifica además las seis páginas antes de cargar
+el paisaje, las proporciones y capas lunares y la impresión clara.
+Las órdenes completas están en el README de esta web.

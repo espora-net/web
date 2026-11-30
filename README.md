@@ -18,11 +18,14 @@ Static site, no build step, published by GitHub Pages from `master` (root).
 | --- | --- |
 | `index.html`, `jane.html`, `books.html` | English pages (default, `x-default`) |
 | `es/index.html`, `es/jane.html`, `es/books.html` | Spanish pages; every page links to its pair (EN / ES switch and `hreflang` alternates) |
-| `estilo/espora.css`, `estilo/plaza.js`, `estilo/fuentes/`, `estilo/pie/`, `estilo/plaza/` | Shared «espora» style kit, also used by regalo.espora.net. Edit its [source in Regalo](https://github.com/espora-net/regalo/tree/main/web/estilo), then copy it here without overwriting `web.css` |
+| `estilo/espora.css`, `estilo/fuentes/` | Local copies of the shared typography and base components, with no common CDN |
+| `estilo/tema.js`, `estilo/plaza.js`, `estilo/pie/`, `estilo/plaza/` | This site's automatic palette and landscape; maintained here, not synchronised from Regalo |
 | `estilo/web.css` | Styles specific to this site |
 | `assets/js/goodreads.js` | Vanilla JS loader for the book shelves (labels in EN/ES, chosen by `<html lang>`) |
 | `assets/*.xml` | Goodreads shelf exports read by the loader (`data-estante` on each shelf) |
 | `art/`, `images/` | Artwork and illustrations |
+| `art/ilustraciones/` | Original generated reading/STEAM engravings and their responsive-image recipe |
+| `pruebas/` | Landscape, initial palette and browser regression tests |
 | `config/serendipity.json` | Updated by an external automation; keep this path stable |
 
 Home page order: philosophy (growth mindset) → manifest (values) → what we do (reading, STEAM, Jane & Co.) → apps.
@@ -40,6 +43,20 @@ London plane trees and rose beds. At night the birds return to their nests and
 sleep; the Moon shows its calculated phase. This is an illustration, not a webcam
 or live weather feed.
 
+The whole page switches to a dark forest-green palette at the end of civil
+twilight (Sun below −6°), including when the timeline is used. A small local
+script applies the palette before the body is painted, without loading the
+landscape or star catalogue. Its initial solar approximation follows Inicio;
+the scene supplies precise solar altitude once loaded. Neither uses the
+visitor's location or time zone. Printing stays light.
+
+The Sun and Moon use Inicio's relative diameters: 92/2560 and 80/2560 of the
+illustration width (55.2 and 48 units here). The Moon combines a pale phase,
+earthshine, a soft veil and a halo with only 8–30% surface texture; it fades in
+daylight and near the horizon, and disappears at new moon. Thirteen lanterns
+are lit inside their drawn glass, retaining the iron frames. The town-hall
+clock face has a quieter light, retaining its engraved hands and numerals.
+
 The birds start in their nests and fly one at a time, with 2–4 minute rests
 between landing and the next take-off. In their nests they look around, preen
 and gently stretch instead of constantly flying across the square.
@@ -52,11 +69,58 @@ All resources are served locally; no API or new storage service is required.
 
 The **Alcalá time** timeline previews any minute of the current day, including
 while paused. **Now** restores the real clock; reloading also clears the preview.
-Arrow keys move five minutes and Page Up/Down an hour. Only the landscape's clock
-changes, not the browser clock or forms in Regalo.
+Arrow keys move five minutes and Page Up/Down an hour. It changes the illustration
+and this page's palette, never the browser clock.
+
+**Applications have a separate identity.** Regalo keeps a slightly warmer olive
+green and a compact text footer, without this landscape, timeline or automatic
+day/night palette. Do not copy the entire `estilo/` directory between the sites.
+
+## Reading and STEAM illustrations
+
+The home pages use two original AI-generated engravings, created on 30 November
+2026 as one visual family: forest-green hatching, sage, a restrained ochre accent
+and ivory paper. Reading becomes a garden growing from an open book, with a pen
+and loose page; STEAM becomes a workshop-garden combining observation, circuits,
+gears, a bridge, a brush and geometric orbits. There are no borrowed photographs
+or book covers in these illustrations.
+
+The unchanged PNG masters are `art/ilustraciones/lectura.png` and `steam.png`.
+`preparar.py` fits them on matching 3:2 sheets without cropping, then produces
+640/1024/1536-pixel AVIF, WebP and JPEG versions. Both languages use the same
+images and translated alternative text. At night, only these new engravings
+become light ink on dark paper; original artworks and book covers are not inverted.
+
+Run the recipe on the development machine with the dependencies in
+`art/ilustraciones/requirements.txt`:
+
+```sh
+python art/ilustraciones/preparar.py
+```
+
+## Tests
+
+The site still needs no build step. On the development machine with Node 24:
+
+```sh
+npm ci
+npm test
+npx playwright install chromium  # first setup only
+python3 -m http.server 8799 --bind 127.0.0.1
+# In another terminal; close the server when finished:
+BASE=http://127.0.0.1:8799 npm run test:navegador
+```
+
+The browser checks all six pages' initial night palette, lunar rendering,
+responsive illustrations, seasons, motion, pause, simulated time, visitor time
+zones, CSP and static fallback. Output goes to `test-output/plaza/` or `SALIDA`.
+`BASE=https://www.espora.net npm run test:navegador` is read-only.
+GitHub Actions runs the same checks. Classic Pages publishes independently of
+that workflow, so run the checks before pushing.
 
 See [`estilo/plaza/ORIGEN.md`](estilo/plaza/ORIGEN.md) for sources, licences, the
-projection, nest locations and botanical interpretation. The generator, masters
-and scene tests live in Regalo (`arte/` and `pruebas/`); test this site with
-`BASE=http://127.0.0.1:8799 PAGINA=/es/index.html node pruebas/plaza-browser.mjs`
-from that repository while serving this checkout on that address.
+projection, nest locations and botanical interpretation. The original square's
+masters and mask generator remain archived in Regalo's `arte/`; the current
+renderer and tests live here. `POSTER=1` saves a new summer poster alongside
+the browser results. Never extract the architectural mask from that poster:
+it must come from the clean master, without rendered birds or foliage.

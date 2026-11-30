@@ -9,7 +9,7 @@ const TEXTOS = {
     grupoHora: "Simular la hora del paisaje en Alcalá de Henares", simulada: "hora simulada",
     momentos: { dia: "día", noche: "noche", crepusculo: "crepúsculo", amanecer: "amanecer", atardecer: "atardecer" },
     estaciones: { primavera: "primavera", verano: "verano", otono: "otoño", invierno: "invierno" },
-    explicacion: "Vista ilustrada hacia el sur: este a la izquierda y oeste a la derecha. Sol, Luna y estrellas calculados para la plaza de Cervantes; las estaciones siguen el calendario de Alcalá, estés donde estés. Los astros fuera de esta mitad del cielo o detrás de los edificios quedan ocultos; sus discos se amplían para poder verlos. Las cigüeñas se asean y se desperezan en el nido; vuelan ocasionalmente, de una en una, y descansan al anochecer. Los plátanos de paseo y los rosales cambian gradualmente con las estaciones. La línea de tiempo permite probar otra hora de hoy; «Ahora» recupera el reloj real. Solo cambia el paisaje. No es una cámara ni información meteorológica en directo.",
+    explicacion: "Vista ilustrada hacia el sur: este a la izquierda y oeste a la derecha. Sol, Luna y estrellas calculados para la plaza de Cervantes; las estaciones siguen el calendario de Alcalá, estés donde estés. Los astros fuera de esta mitad del cielo o detrás de los edificios quedan ocultos; sus discos se amplían para poder verlos. Las cigüeñas se asean y se desperezan en el nido; vuelan ocasionalmente, de una en una, y descansan al anochecer. Los plátanos de paseo y los rosales cambian gradualmente con las estaciones. La línea de tiempo permite probar otra hora de hoy y ver cómo el paisaje y la página acompañan al anochecer; «Ahora» recupera el reloj real. No cambia la hora del dispositivo. No es una cámara ni información meteorológica en directo.",
   },
   en: {
     cargar: "The Alcalá de Henares landscape",
@@ -21,7 +21,7 @@ const TEXTOS = {
     grupoHora: "Simulate the landscape time in Alcalá de Henares", simulada: "simulated time",
     momentos: { dia: "day", noche: "night", crepusculo: "twilight", amanecer: "dawn", atardecer: "sunset" },
     estaciones: { primavera: "spring", verano: "summer", otono: "autumn", invierno: "winter" },
-    explicacion: "An illustrated view facing south: east on the left, west on the right. The Sun, Moon and stars are calculated for Plaza de Cervantes; the seasons follow the calendar in Alcalá, wherever you are. Objects outside this half of the sky or behind buildings are hidden; the discs are enlarged so you can see them. Storks preen and stretch in their nests, occasionally fly one at a time, and rest at night. London plane trees and roses change gradually with the seasons. The timeline previews another time today; “Now” restores the real clock. It only changes the landscape. This is not a webcam or live weather information.",
+    explicacion: "An illustrated view facing south: east on the left, west on the right. The Sun, Moon and stars are calculated for Plaza de Cervantes; the seasons follow the calendar in Alcalá, wherever you are. Objects outside this half of the sky or behind buildings are hidden; the discs are enlarged so you can see them. Storks preen and stretch in their nests, occasionally fly one at a time, and rest at night. London plane trees and roses change gradually with the seasons. The timeline previews another time today, letting the landscape and the whole page follow nightfall; “Now” restores the real clock. Your device's time does not change. This is not a webcam or live weather information.",
   },
 };
 
@@ -76,6 +76,7 @@ function iniciar(picture, indice) {
     error = true; delete plaza.dataset.lista; barra.dataset.error = "";
     plaza.dataset.activa = "false";
     pausa.disabled = true; mando.disabled = true; escena?.destruir(); traducir();
+    doc.dispatchEvent(new CustomEvent("plaza:reloj", { detail: null }));
     console.error("[espora/plaza] No se pudo mostrar el paisaje animado.", causa);
   }
 
@@ -90,7 +91,10 @@ function iniciar(picture, indice) {
     cargando = true;
     try {
       const { crearEscena } = await import("./plaza/escena.js");
-      escena = await crearEscena(canvas, (actual) => { estado = actual; traducir(); }, fallo);
+      escena = await crearEscena(canvas, (actual) => {
+        estado = actual; traducir();
+        doc.dispatchEvent(new CustomEvent("plaza:reloj", { detail: actual }));
+      }, fallo);
       plaza.dataset.lista = ""; pausa.disabled = false; mando.disabled = false; sincronizar();
     } catch (causa) { fallo(causa); }
   }

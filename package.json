@@ -1,0 +1,12 @@
+{
+  "name": "espora-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test pruebas/*.test.mjs",
+    "test:navegador": "node pruebas/plaza-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

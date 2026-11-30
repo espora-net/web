@@ -1,16 +1,20 @@
 import { ANCHO, ALTO, NIDOS, estadoDe, brilloEstrella, proyectar, interpolarAstro, mezcla, rgb, suave, limita, minutosDe, fechaEnHora } from "./modelo.js";
 import { crearCiguenas, avanzarCiguenas, pintarCiguena, pintarNido } from "./ciguenas.js";
 import { crearVegetacion, pintarVegetacion } from "./vegetacion.js";
-import { pintarDiscoLunar } from "./luna.js";
+import { crearAstros } from "./astros.js";
 
 const PASO = 1 / 60;
 const INTERVALO_CIELO = 30_000;
 const recurso = (ruta) => new URL(ruta, import.meta.url);
+// Centros y vidrio interior medidos sobre el maestro normalizado, no sobre postes ni remates.
 const FAROLAS = [
-  [618, 447, 4.1], [574, 481, 3.1], [657, 483, 3.1],
-  [562, 589, 1.8], [580, 605, 1.5], [513, 631, 1.6], [543, 650, 1.4],
-  [993, 592, 2.1], [973, 609, 1.8], [961, 614, 1.5], [1025, 648, 1.4],
+  [618, 442, 15, 16], [574, 483, 14, 17], [657, 483, 14, 17],
+  [564, 583, 9, 10], [551, 600, 7, 10], [578, 601, 7, 10],
+  [513, 622.5, 6, 8.5], [530, 619, 4, 8],
+  [994, 592, 10, 12], [963, 600, 9, 12],
+  [904, 645, 5, 8], [936, 637, 5, 8], [1011, 648, 5, 8],
 ];
+const RELOJ = { x: 1443, y: 415.3, rx: 10.3, ry: 11.4 };
 
 async function imagen(ruta) {
   const img = new Image();
@@ -36,17 +40,54 @@ export async function crearEscena(canvas, notificar, fallar) {
   const contexto = canvas.getContext("2d", { alpha: false });
   if (!contexto) throw new Error("Canvas 2D no disponible");
   const fondo = capa(doc), terreno = capa(doc), textura = capa(doc, mapa.naturalWidth, mapa.naturalHeight);
-  const luna = capa(doc, 96, 96), lunar = luna.getContext("2d");
   const fondoCtx = fondo.getContext("2d"), terrenoCtx = terreno.getContext("2d", { willReadFrequently: true });
   const texturaCtx = textura.getContext("2d", { willReadFrequently: true });
   texturaCtx.drawImage(mapa, 0, 0);
   const albedo = texturaCtx.getImageData(0, 0, textura.width, textura.height);
+  const astros = crearAstros(doc, albedo);
   terrenoCtx.drawImage(arquitectura, 0, 0, ANCHO, ALTO);
   const tinta = terrenoCtx.getImageData(0, 0, ANCHO, ALTO);
   let estado, siguiente, bandada, vegetacion, estrellas, claveVegetal;
   let activo = false, destruida = false, raf = 0, anterior = 0, ultimoDibujo = 0, acumulado = 0;
   let instante = Date.now(), fotogramas = 0, ultimoEstadoAves = "";
   let horaElegida = null, cambioHora = false, rafHora = 0;
+
+  function alumbrar(luz) {
+    const ctx = terrenoCtx;
+    function halo(x, y, radio, intensidad) {
+      const gradiente = ctx.createRadialGradient(x, y, 0, x, y, radio);
+      gradiente.addColorStop(0, rgb([236, 204, 133], intensidad * luz));
+      gradiente.addColorStop(1, rgb([236, 204, 133], 0));
+      ctx.fillStyle = gradiente; ctx.fillRect(x - radio, y - radio, radio * 2, radio * 2);
+    }
+    function recuperar(trazo, x, y, ancho, alto, intensidad) {
+      const izquierda = x - ancho / 2, arriba = y - alto / 2;
+      ctx.save(); ctx.clip(trazo);
+      ctx.globalAlpha = intensidad * luz;
+      ctx.drawImage(arquitectura,
+        izquierda * arquitectura.naturalWidth / ANCHO, arriba * arquitectura.naturalHeight / ALTO,
+        ancho * arquitectura.naturalWidth / ANCHO, alto * arquitectura.naturalHeight / ALTO,
+        izquierda, arriba, ancho, alto);
+      // Calidez sobre el papel original: se conservan los hierros, las cifras y las agujas.
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "multiply";
+      ctx.fillStyle = rgb([255, 225, 163], .3 * luz);
+      ctx.fillRect(izquierda, arriba, ancho, alto);
+      ctx.restore();
+    }
+    for (const [x, y, ancho, alto] of FAROLAS) {
+      halo(x, y, Math.max(ancho, alto) * 1.9, .14);
+      const vidrio = new Path2D();
+      vidrio.moveTo(x - ancho / 2, y - alto / 2);
+      vidrio.lineTo(x + ancho / 2, y - alto / 2);
+      vidrio.lineTo(x + ancho * .34, y + alto / 2);
+      vidrio.lineTo(x - ancho * .34, y + alto / 2); vidrio.closePath();
+      recuperar(vidrio, x, y, ancho, alto, .78);
+    }
+    const { x, y, rx, ry } = RELOJ, esfera = new Path2D();
+    esfera.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    halo(x, y, ry * 2, .035);
+    recuperar(esfera, x, y, rx * 2, ry * 2, .32);
+  }
 
   function actualizarCielo() {
     estado = estadoDe(new Date(instante), catalogo);
@@ -60,15 +101,9 @@ export async function crearEscena(canvas, notificar, fallar) {
     gradiente.addColorStop(0, rgb(cima)); gradiente.addColorStop(0.64, rgb(mezcla(cima, horizonte, 0.55)));
     gradiente.addColorStop(1, rgb(horizonte));
     fondoCtx.fillStyle = gradiente; fondoCtx.fillRect(0, 0, ANCHO, ALTO);
-    const sol = estado.solEnPlano;
-    if (sol) {
-      const halo = fondoCtx.createRadialGradient(sol.x, sol.y, 7, sol.x, sol.y, 110);
-      halo.addColorStop(0, "rgb(249 226 165 / .26)"); halo.addColorStop(1, "rgb(249 226 165 / 0)");
-      fondoCtx.fillStyle = halo; fondoCtx.fillRect(sol.x - 110, sol.y - 110, 220, 220);
-    }
     estrellas = estado.estrellas.map((e, i) => ({ ...e, siguiente: siguiente.estrellas[i], brillo: brilloEstrella(e, estado) }))
       .filter((e) => e.brillo > 0.003 && (proyectar(e.azimut, e.altura) || proyectar(e.siguiente.azimut, e.siguiente.altura)));
-    lunar.putImageData(new ImageData(pintarDiscoLunar(albedo, estado.luna, noche, 96), 96, 96), 0, 0);
+    astros.actualizar(estado);
     const luzLuna = estado.luna.fraccionIluminada * suave(0, 55, estado.luna.altura);
     const clave = `${Math.round(estado.vegetal.dia * 4)}:${Math.round(noche * 32)}:${Math.round(luzLuna * 24)}`;
     if (clave !== claveVegetal) {
@@ -79,16 +114,7 @@ export async function crearEscena(canvas, notificar, fallar) {
       terrenoCtx.fillRect(0, 0, ANCHO, ALTO);
       terrenoCtx.globalCompositeOperation = "source-over";
       const luz = suave(0.35, 0.85, noche);
-      if (luz > 0) {
-        for (const [x, y, tamano] of FAROLAS) {
-          const halo = terrenoCtx.createRadialGradient(x, y, 0, x, y, tamano * 6);
-          halo.addColorStop(0, rgb([236, 204, 133], 0.2 * luz));
-          halo.addColorStop(1, rgb([236, 204, 133], 0));
-          terrenoCtx.fillStyle = halo; terrenoCtx.fillRect(x - tamano * 6, y - tamano * 6, tamano * 12, tamano * 12);
-          terrenoCtx.beginPath(); terrenoCtx.ellipse(x, y, tamano * 0.55, tamano * 1.3, 0, 0, Math.PI * 2);
-          terrenoCtx.fillStyle = rgb([234, 218, 159], luz * 0.8); terrenoCtx.fill();
-        }
-      }
+      if (luz > 0) alumbrar(luz);
       vegetacion = crearVegetacion(doc, estado, tinta);
       claveVegetal = clave;
     }
@@ -128,19 +154,7 @@ export async function crearEscena(canvas, notificar, fallar) {
         ctx.beginPath(); ctx.arc(p.x, p.y, radio * 3.1, 0, Math.PI * 2); ctx.fill();
       }
     }
-    const sol = posicion(estado.sol, siguiente.sol, t);
-    if (sol) {
-      const disco = ctx.createRadialGradient(sol.x, sol.y, 0, sol.x, sol.y, 13);
-      disco.addColorStop(0, "#fffbd3"); disco.addColorStop(0.76, "#f8e4a3"); disco.addColorStop(1, "#e6c37c");
-      ctx.beginPath(); ctx.arc(sol.x, sol.y, 13, 0, Math.PI * 2);
-      ctx.fillStyle = disco; ctx.fill(); ctx.strokeStyle = "rgb(119 115 62 / .3)"; ctx.lineWidth = 0.5; ctx.stroke();
-    }
-    const posicionLuna = posicion(estado.luna, siguiente.luna, t);
-    if (posicionLuna) {
-      ctx.globalAlpha = 0.3 + estado.noche * 0.7;
-      ctx.drawImage(luna, posicionLuna.x - 15, posicionLuna.y - 15, 30, 30);
-      ctx.globalAlpha = 1;
-    }
+    astros.pintar(ctx, posicion(estado.sol, siguiente.sol, t), posicion(estado.luna, siguiente.luna, t));
     for (const ave of [...bandada.aves].sort((a, b) => b.z - a.z)) {
       if (ave.estado === "vuelo") pintarCiguena(ctx, ave, bandada.tiempo, estado.noche);
     }

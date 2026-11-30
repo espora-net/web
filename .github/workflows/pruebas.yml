@@ -1,0 +1,46 @@
+name: Pruebas de la web
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Paisaje, paleta y navegador
+        run: |
+          mkdir -p test-output
+          python3 -m http.server 8799 --bind 127.0.0.1 > test-output/servidor.log 2>&1 &
+          servidor=$!
+          trap 'kill "$servidor"' EXIT
+          for intento in 1 2 3 4 5; do
+            if curl -fs http://127.0.0.1:8799/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8799/ > /dev/null
+          npm run test:navegador
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: paisaje-y-paleta
+          path: test-output/
+          retention-days: 7

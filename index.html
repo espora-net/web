@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="estilo/web.css">
 <script type="module" src="estilo/plaza.js"></script>
 <meta name="theme-color" content="#fafbf5">
+<meta name="color-scheme" content="light dark">
+<script src="estilo/tema.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="espora.net">
 <meta property="og:title" content="espora.net — testing ideas to change the world">
@@ -150,7 +152,13 @@
     </header>
     <div class="destacados">
       <article class="destacado" aria-labelledby="reading-title">
-        <figure class="lamina"><img src="images/books.jpg" width="960" height="640" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="lamina">
+          <picture>
+            <source type="image/avif" srcset="images/lectura-640.avif 640w, images/lectura-1024.avif 1024w, images/lectura-1536.avif 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)">
+            <source type="image/webp" srcset="images/lectura-640.webp 640w, images/lectura-1024.webp 1024w, images/lectura-1536.webp 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)">
+            <img src="images/lectura-1024.jpg" srcset="images/lectura-640.jpg 640w, images/lectura-1024.jpg 1024w, images/lectura-1536.jpg 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)" width="1536" height="1024" alt="A green-ink engraving: an open book grows into a garden of ideas, beside a fountain pen and a loose page." loading="lazy" decoding="async">
+          </picture>
+        </figure>
         <div>
           <h3 id="reading-title">Love to read books and write thoughts</h3>
           <p>You can find a list of some of our perpetual drafts and read books, with notes about them. You will learn things that reflect our values, skills, and interests.</p>
@@ -158,7 +166,13 @@
         </div>
       </article>
       <article class="destacado" aria-labelledby="steam-title">
-        <figure class="lamina"><img src="images/steam.png" width="1384" height="721" alt="Science, Technology, Engineering, Art and Math as overlapping circles." loading="lazy" decoding="async"></figure>
+        <figure class="lamina">
+          <picture>
+            <source type="image/avif" srcset="images/steam-640.avif 640w, images/steam-1024.avif 1024w, images/steam-1536.avif 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)">
+            <source type="image/webp" srcset="images/steam-640.webp 640w, images/steam-1024.webp 1024w, images/steam-1536.webp 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)">
+            <img src="images/steam-1024.jpg" srcset="images/steam-640.jpg 640w, images/steam-1024.jpg 1024w, images/steam-1536.jpg 1536w" sizes="(min-width: 72rem) 28rem, (min-width: 52rem) 44vw, calc(100vw - 4rem)" width="1536" height="1024" alt="A green-ink workshop-garden unites STEAM: a lens, circuits, gears, a bridge, a paintbrush and a geometric sphere nurture a plant." loading="lazy" decoding="async">
+          </picture>
+        </figure>
         <div>
           <h3 id="steam-title">Believers in <a href="https://en.wikipedia.org/wiki/STEAM_fields">STEAM</a></h3>
           <p>You will find games written for <a href="https://makecode.com">makecode</a>, learnings from self-made games and learnings from great activities such as <a href="https://github.com/blog/1303-github-game-off">GitHub Gameoff</a></p>
