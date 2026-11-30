@@ -40,11 +40,20 @@ London plane trees and rose beds. At night the birds return to their nests and
 sleep; the Moon shows its calculated phase. This is an illustration, not a webcam
 or live weather feed.
 
+The birds start in their nests and fly one at a time, with 2–4 minute rests
+between landing and the next take-off. In their nests they look around, preen
+and gently stretch instead of constantly flying across the square.
+
 The scene uses the public square's coordinates and the calendar in Europe/Madrid,
 not the visitor's time zone. It has English/Spanish pause and explanation controls,
 respects reduced motion and stops outside the viewport or in a hidden tab.
 Its static engraving remains available without JavaScript or if loading fails.
 All resources are served locally; no API or new storage service is required.
+
+The **Alcalá time** timeline previews any minute of the current day, including
+while paused. **Now** restores the real clock; reloading also clears the preview.
+Arrow keys move five minutes and Page Up/Down an hour. Only the landscape's clock
+changes, not the browser clock or forms in Regalo.
 
 See [`estilo/plaza/ORIGEN.md`](estilo/plaza/ORIGEN.md) for sources, licences, the
 projection, nest locations and botanical interpretation. The generator, masters
